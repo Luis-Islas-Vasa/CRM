@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp CRM - Powered by Chatwoot</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header Avanzado -->
+    <header class="header">
+        <div class="header__content">
+            <div class="header__logo">
+                <span class="logo">📱 WhatsApp CRM - Powered by Chatwoot</span>
+            </div>
+            <div class="header__indicators">
+                <div class="health-indicators">
+                    <div class="health-indicator" id="chatwootHealth">
+                        <span class="status-dot status-dot--success"></span>
+                        <span class="indicator-label">Chatwoot API</span>
+                    </div>
+                    <div class="health-indicator" id="whatsappHealth">
+                        <span class="status-dot status-dot--success"></span>
+                        <span class="indicator-label">WhatsApp</span>
+                    </div>
+                    <div class="health-indicator" id="rateLimitHealth">
+                        <span class="rate-limit-text">45/1000</span>
+                        <span class="indicator-label">Rate Limits</span>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <img src="https://ui-avatars.io/api/?name=Luis+Islas&background=25D366&color=fff" alt="Luis Islas" class="user-avatar">
+                    <div class="user-details">
+                        <span class="user-name">Luis Islas</span>
+                        <span class="user-role">Admin</span>
+                    </div>
+                </div>
+                <button class="btn btn--secondary btn--sm" id="configBtn">⚙️</button>
+                <button class="btn btn--secondary btn--sm" id="notificationsBtn">🔔</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Layout Principal -->
+    <div class="layout">
+        <!-- Sidebar Completo -->
+        <aside class="sidebar">
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li class="nav__item">
+                        <button class="nav__link nav__link--active" data-section="dashboard">
+                            📊 Dashboard Analytics
+                        </button>
+                    </li>
+                    <li class="nav__item">
+                        <button class="nav__link" data-section="campaigns">
+                            🚀 Campañas de Marketing
+                        </button>
+                    </li>
+                    <li class="nav__item">
+                        <button class="nav__link" data-section="contacts">
+                            📱 Contactos & Segmentación
+                        </button>
+                    </li>
+                    <li class="nav__item">
+                        <button class="nav__link" data-section="conversations">
+                            💬 Conversaciones Activas
+                        </button>
+                    </li>
+                    <li class="nav__item">
+                        <button class="nav__link" data-section="templates">
+                            📋 Plantillas WhatsApp
+                        </button>
+                    </li>
+                    <li class="nav__item">
+                        <button class="nav__link" data-section="reports">
+                            📈 Reportes Avanzados
+                        </button>
+                    </li>
+                    <li class="nav__item">
+                        <button class="nav__link" data-section="settings">
+                            ⚙️ Configuraciones
+                        </button>
+                    </li>
+                    <li class="nav__item">
+                        <button class="nav__link" data-section="users">
+                            👥 Gestión de Usuarios
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <!-- Dashboard Analytics Avanzado -->
+            <section id="dashboard" class="section section--active">
+                <div class="section__header">
+                    <div>
+                        <h1>Dashboard Analytics</h1>
+                        <p class="section__subtitle">Métricas en tiempo real y KPIs principales</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn--secondary" id="refreshDashboard">🔄 Actualizar</button>
+                        <button class="btn btn--primary" id="quickCampaign">🚀 Nueva Campaña</button>
+                    </div>
+                </div>
+
+                <!-- KPIs Principales -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-icon">💬</span>
+                            <span class="kpi-trend kpi-trend--up">+15.3%</span>
+                        </div>
+                        <h3 class="kpi-value">2,847</h3>
+                        <p class="kpi-label">Conversaciones Totales</p>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-icon">📊</span>
+                            <span class="kpi-trend kpi-trend--up">+3.2%</span>
+                        </div>
+                        <h3 class="kpi-value">87.5%</h3>
+                        <p class="kpi-label">Tasa de Respuesta</p>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-icon">⏱️</span>
+                            <span class="kpi-trend kpi-trend--down">-0.8min</span>
+                        </div>
+                        <h3 class="kpi-value">2.4 min</h3>
+                        <p class="kpi-label">Tiempo Promedio Respuesta</p>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-icon">💰</span>
+                            <span class="kpi-trend kpi-trend--up">+2.1%</span>
+                        </div>
+                        <h3 class="kpi-value">12.8%</h3>
+                        <p class="kpi-label">Conversión Leads</p>
+                    </div>
+                </div>
+
+                <!-- Gráficos Dashboard -->
+                <div class="dashboard-charts">
+                    <div class="chart-section">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>📈 Actividad de Mensajes</h3>
+                                <select class="form-control form-control--sm" id="chartPeriod">
+                                    <option value="7d">Últimos 7 días</option>
+                                    <option value="30d">Últimos 30 días</option>
+                                    <option value="90d">Últimos 3 meses</option>
+                                </select>
+                            </div>
+                            <div class="card__body">
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="activityChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-section">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>🎯 Performance por Canal</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="channelChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Métricas en Tiempo Real -->
+                <div class="realtime-section">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>⚡ Métricas en Tiempo Real</h3>
+                            <span class="live-indicator">● EN VIVO</span>
+                        </div>
+                        <div class="card__body">
+                            <div class="realtime-grid">
+                                <div class="realtime-metric">
+                                    <span class="metric-value" id="activeConversations">89</span>
+                                    <span class="metric-label">Conversaciones Activas</span>
+                                </div>
+                                <div class="realtime-metric">
+                                    <span class="metric-value" id="messageQueue">12</span>
+                                    <span class="metric-label">Cola de Mensajes</span>
+                                </div>
+                                <div class="realtime-metric">
+                                    <span class="metric-value" id="todayMessages">234</span>
+                                    <span class="metric-label">Mensajes Hoy</span>
+                                </div>
+                                <div class="realtime-metric">
+                                    <span class="metric-value" id="templateStatus">5 Activas</span>
+                                    <span class="metric-label">Plantillas Estado</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alertas y Campañas Activas -->
+                <div class="dashboard-bottom">
+                    <div class="alerts-section">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>🚨 Alertas y Notificaciones</h3>
+                            </div>
+                            <div class="card__body">
+                                <div id="alertsList" class="alerts-list">
+                                    <div class="alert alert--info">
+                                        <span class="alert-icon">📊</span>
+                                        <div class="alert-content">
+                                            <strong>Campaña completada</strong>
+                                            <p>Black Friday 2024 - 1,250 mensajes enviados exitosamente</p>
+                                        </div>
+                                        <span class="alert-time">hace 2h</span>
+                                    </div>
+                                    <div class="alert alert--warning">
+                                        <span class="alert-icon">⚠️</span>
+                                        <div class="alert-content">
+                                            <strong>Rate limit alcanzando límite</strong>
+                                            <p>45/1000 mensajes utilizados en la hora actual</p>
+                                        </div>
+                                        <span class="alert-time">hace 5m</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="active-campaigns-section">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>🏃‍♂️ Campañas Activas</h3>
+                            </div>
+                            <div class="card__body">
+                                <div id="activeCampaigns" class="campaigns-list">
+                                    <div class="campaign-item campaign-item--running">
+                                        <div class="campaign-info">
+                                            <h5>Recordatorio Citas Diciembre</h5>
+                                            <p>45/120 mensajes enviados</p>
+                                        </div>
+                                        <div class="campaign-progress">
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 37.5%"></div>
+                                            </div>
+                                            <span class="progress-text">37.5%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Campañas de Marketing -->
+            <section id="campaigns" class="section">
+                <div class="section__header">
+                    <div>
+                        <h1>Campañas de Marketing</h1>
+                        <p class="section__subtitle">Gestión profesional de campañas WhatsApp</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn--secondary" id="importCampaigns">📥 Importar</button>
+                        <button class="btn btn--primary" id="createCampaign">+ Nueva Campaña</button>
+                    </div>
+                </div>
+
+                <!-- Filtros y Búsqueda -->
+                <div class="campaigns-filters">
+                    <div class="filters-row">
+                        <div class="filter-group">
+                            <select class="form-control" id="campaignStatusFilter">
+                                <option value="all">Todos los Estados</option>
+                                <option value="running">En Ejecución</option>
+                                <option value="scheduled">Programadas</option>
+                                <option value="completed">Completadas</option>
+                                <option value="draft">Borradores</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select class="form-control" id="campaignTypeFilter">
+                                <option value="all">Todos los Tipos</option>
+                                <option value="promotional">Promocional</option>
+                                <option value="transactional">Transaccional</option>
+                                <option value="nurturing">Nutrición</option>
+                            </select>
+                        </div>
+                        <div class="search-group">
+                            <input type="text" class="form-control" id="campaignSearch" placeholder="🔍 Buscar campañas...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lista de Campañas -->
+                <div class="campaigns-grid" id="campaignsGrid">
+                    <!-- Las campañas se cargarán aquí dinámicamente -->
+                </div>
+            </section>
+
+            <!-- Contactos & Segmentación -->
+            <section id="contacts" class="section">
+                <div class="section__header">
+                    <div>
+                        <h1>Contactos & Segmentación</h1>
+                        <p class="section__subtitle">Base de datos completa y segmentación avanzada</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn--secondary" id="importContacts">📥 Importar CSV</button>
+                        <button class="btn btn--secondary" id="exportContacts">📤 Exportar</button>
+                        <button class="btn btn--primary" id="addContact">+ Nuevo Contacto</button>
+                    </div>
+                </div>
+
+                <!-- Estadísticas de Contactos -->
+                <div class="contacts-stats">
+                    <div class="stat-card">
+                        <span class="stat-value">2,547</span>
+                        <span class="stat-label">Total Contactos</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">1,892</span>
+                        <span class="stat-label">Activos</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">89</span>
+                        <span class="stat-label">Nuevos (7 días)</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">12</span>
+                        <span class="stat-label">Segmentos</span>
+                    </div>
+                </div>
+
+                <!-- Segmentación y Filtros -->
+                <div class="contacts-controls">
+                    <div class="segmentation-panel">
+                        <h3>🎯 Segmentación Inteligente</h3>
+                        <div class="segment-builder">
+                            <div class="segment-row">
+                                <select class="form-control">
+                                    <option value="source">Fuente</option>
+                                    <option value="tags">Etiquetas</option>
+                                    <option value="leadScore">Lead Score</option>
+                                    <option value="lastInteraction">Última Interacción</option>
+                                </select>
+                                <select class="form-control">
+                                    <option value="equals">Es igual a</option>
+                                    <option value="contains">Contiene</option>
+                                    <option value="greater">Mayor que</option>
+                                    <option value="less">Menor que</option>
+                                </select>
+                                <input type="text" class="form-control" placeholder="Valor...">
+                                <button class="btn btn--secondary">+ Y</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lista de Contactos -->
+                <div class="contacts-table-container">
+                    <div class="table-controls">
+                        <div class="table-filters">
+                            <select class="form-control form-control--sm" id="contactsPerPage">
+                                <option value="25">25 por página</option>
+                                <option value="50">50 por página</option>
+                                <option value="100">100 por página</option>
+                            </select>
+                        </div>
+                        <div class="table-search">
+                            <input type="text" class="form-control form-control--sm" id="contactSearch" placeholder="🔍 Buscar contactos...">
+                        </div>
+                    </div>
+                    
+                    <div class="table-wrapper">
+                        <table class="contacts-table" id="contactsTable">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" id="selectAllContacts"></th>
+                                    <th>Contacto</th>
+                                    <th>Teléfono</th>
+                                    <th>Lead Score</th>
+                                    <th>Última Interacción</th>
+                                    <th>Etiquetas</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="contactsTableBody">
+                                <!-- Los contactos se cargarán aquí -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Conversaciones Activas -->
+            <section id="conversations" class="section">
+                <div class="section__header">
+                    <div>
+                        <h1>Conversaciones Activas</h1>
+                        <p class="section__subtitle">Inbox management y gestión de conversaciones</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn--secondary" id="refreshConversations">🔄 Actualizar</button>
+                        <select class="form-control form-control--sm" id="conversationFilter">
+                            <option value="open">Abiertas</option>
+                            <option value="pending">Pendientes</option>
+                            <option value="resolved">Resueltas</option>
+                            <option value="all">Todas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Estadísticas de Conversaciones -->
+                <div class="conversation-stats">
+                    <div class="stat-card">
+                        <span class="stat-value">89</span>
+                        <span class="stat-label">Abiertas</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">23</span>
+                        <span class="stat-label">Pendientes</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">2.4 min</span>
+                        <span class="stat-label">Tiempo Promedio</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">87.5%</span>
+                        <span class="stat-label">Tasa Resolución</span>
+                    </div>
+                </div>
+
+                <!-- Lista de Conversaciones -->
+                <div class="conversations-container">
+                    <div id="conversationsList" class="conversations-list">
+                        <!-- Las conversaciones se cargarán aquí -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Plantillas WhatsApp -->
+            <section id="templates" class="section">
+                <div class="section__header">
+                    <div>
+                        <h1>Plantillas WhatsApp</h1>
+                        <p class="section__subtitle">Biblioteca completa de plantillas aprobadas</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn--secondary" id="syncTemplates">🔄 Sincronizar</button>
+                        <button class="btn btn--primary" id="createTemplate">+ Nueva Plantilla</button>
+                    </div>
+                </div>
+
+                <!-- Filtros de Plantillas -->
+                <div class="templates-filters">
+                    <div class="filters-row">
+                        <select class="form-control" id="templateCategoryFilter">
+                            <option value="all">Todas las Categorías</option>
+                            <option value="MARKETING">Marketing</option>
+                            <option value="UTILITY">Utilidad</option>
+                            <option value="AUTHENTICATION">Autenticación</option>
+                        </select>
+                        <select class="form-control" id="templateStatusFilter">
+                            <option value="all">Todos los Estados</option>
+                            <option value="APPROVED">Aprobadas</option>
+                            <option value="PENDING">Pendientes</option>
+                            <option value="REJECTED">Rechazadas</option>
+                        </select>
+                        <input type="text" class="form-control" id="templateSearch" placeholder="🔍 Buscar plantillas...">
+                    </div>
+                </div>
+
+                <!-- Grid de Plantillas -->
+                <div class="templates-grid" id="templatesGrid">
+                    <!-- Las plantillas se cargarán aquí -->
+                </div>
+            </section>
+
+            <!-- Reportes Avanzados -->
+            <section id="reports" class="section">
+                <div class="section__header">
+                    <div>
+                        <h1>Reportes Avanzados</h1>
+                        <p class="section__subtitle">Analytics empresarial y análisis predictivo</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn--secondary" id="exportReport">📤 Exportar PDF</button>
+                        <button class="btn btn--primary" id="customReport">📊 Reporte Personalizado</button>
+                    </div>
+                </div>
+
+                <!-- Selector de Periodo -->
+                <div class="report-period">
+                    <div class="period-selector">
+                        <button class="btn btn--secondary btn--sm period-btn active" data-period="7d">7 días</button>
+                        <button class="btn btn--secondary btn--sm period-btn" data-period="30d">30 días</button>
+                        <button class="btn btn--secondary btn--sm period-btn" data-period="90d">3 meses</button>
+                        <button class="btn btn--secondary btn--sm period-btn" data-period="custom">Personalizado</button>
+                    </div>
+                </div>
+
+                <!-- Embudo de Conversión -->
+                <div class="reports-grid">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>🎯 Embudo de Conversión</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="chart-container" style="position: relative; height: 350px;">
+                                <canvas id="funnelChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>⏱️ Distribución Tiempo Respuesta</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="chart-container" style="position: relative; height: 350px;">
+                                <canvas id="responseTimeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Configuraciones -->
+            <section id="settings" class="section">
+                <div class="section__header">
+                    <div>
+                        <h1>Configuraciones</h1>
+                        <p class="section__subtitle">Configuración empresarial y integraciones</p>
+                    </div>
+                </div>
+
+                <div class="settings-sections">
+                    <!-- Chatwoot Integration -->
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>💬 Integración Chatwoot</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="settings-grid">
+                                <div class="form-group">
+                                    <label class="form-label">URL Base API</label>
+                                    <input type="url" class="form-control" value="https://chatwoot.orquestra.xyz/api/v1/accounts/1" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Access Token</label>
+                                    <input type="password" class="form-control" value="your-access-token">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">WhatsApp Inbox ID</label>
+                                    <input type="number" class="form-control" value="2">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Estado Conexión</label>
+                                    <div class="connection-status">
+                                        <span class="status-dot status-dot--success"></span>
+                                        <span>Conectado - Última sincronización: hace 1 min</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn--primary">Probar Conexión</button>
+                        </div>
+                    </div>
+
+                    <!-- Rate Limiting -->
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>⏱️ Rate Limiting</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="rate-limit-info">
+                                <div class="rate-stat">
+                                    <span class="rate-value">45</span>
+                                    <span class="rate-label">Mensajes Enviados (Hora Actual)</span>
+                                </div>
+                                <div class="rate-stat">
+                                    <span class="rate-value">1,000</span>
+                                    <span class="rate-label">Límite por Hora</span>
+                                </div>
+                                <div class="rate-stat">
+                                    <span class="rate-value">4.5%</span>
+                                    <span class="rate-label">Utilización</span>
+                                </div>
+                            </div>
+                            <div class="rate-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 4.5%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gestión de Usuarios -->
+            <section id="users" class="section">
+                <div class="section__header">
+                    <div>
+                        <h1>Gestión de Usuarios</h1>
+                        <p class="section__subtitle">Control de acceso y roles de usuario</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn--primary" id="addUser">+ Nuevo Usuario</button>
+                    </div>
+                </div>
+
+                <div class="users-content">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>👥 Usuarios Activos</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="user-item">
+                                <img src="https://ui-avatars.io/api/?name=Luis+Islas&background=25D366&color=fff" alt="Luis Islas" class="user-avatar">
+                                <div class="user-info">
+                                    <h5>Luis Islas</h5>
+                                    <p>luis@orquestra.xyz</p>
+                                </div>
+                                <span class="user-role">Admin</span>
+                                <span class="user-status status--success">Activo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de Nueva Campaña -->
+    <div id="campaignModal" class="modal hidden">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content modal__content--xl">
+            <div class="modal__header">
+                <h2>🚀 Nueva Campaña WhatsApp</h2>
+                <button class="modal__close" id="closeCampaignModal">✕</button>
+            </div>
+            <div class="modal__body">
+                <div class="campaign-wizard">
+                    <div class="wizard-steps">
+                        <div class="wizard-step active" data-step="1">
+                            <span class="step-number">1</span>
+                            <span class="step-label">Configuración</span>
+                        </div>
+                        <div class="wizard-step" data-step="2">
+                            <span class="step-number">2</span>
+                            <span class="step-label">Audiencia</span>
+                        </div>
+                        <div class="wizard-step" data-step="3">
+                            <span class="step-number">3</span>
+                            <span class="step-label">Mensaje</span>
+                        </div>
+                        <div class="wizard-step" data-step="4">
+                            <span class="step-number">4</span>
+                            <span class="step-label">Programación</span>
+                        </div>
+                    </div>
+
+                    <div class="wizard-content" id="wizardContent">
+                        <!-- Paso 1: Configuración -->
+                        <div class="wizard-panel active" data-panel="1">
+                            <h3>Configuración General</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Nombre de la Campaña</label>
+                                    <input type="text" class="form-control" id="campaignName" placeholder="Ej: Black Friday 2024">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Tipo de Campaña</label>
+                                    <select class="form-control" id="campaignType">
+                                        <option value="promotional">Promocional</option>
+                                        <option value="transactional">Transaccional</option>
+                                        <option value="nurturing">Nutrición</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Objetivo</label>
+                                    <select class="form-control" id="campaignObjective">
+                                        <option value="leads">Generación de Leads</option>
+                                        <option value="sales">Ventas</option>
+                                        <option value="engagement">Engagement</option>
+                                        <option value="retention">Retención</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Presupuesto Estimado</label>
+                                    <input type="number" class="form-control" id="campaignBudget" placeholder="0.00">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Paso 2: Audiencia -->
+                        <div class="wizard-panel" data-panel="2">
+                            <h3>Selección de Audiencia</h3>
+                            <div class="audience-selection">
+                                <div class="audience-stats">
+                                    <div class="stat-item">
+                                        <strong>Total Contactos:</strong> <span id="totalContacts">2,547</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <strong>Audiencia Seleccionada:</strong> <span id="selectedContacts">0</span>
+                                    </div>
+                                </div>
+                                <div class="audience-filters">
+                                    <div class="form-group">
+                                        <label class="form-label">Segmentos</label>
+                                        <select class="form-control" id="audienceSegment" multiple>
+                                            <option value="vip">Clientes VIP</option>
+                                            <option value="new_leads">Leads Nuevos</option>
+                                            <option value="active">Clientes Activos</option>
+                                            <option value="inactive">Clientes Inactivos</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Etiquetas</label>
+                                        <input type="text" class="form-control" id="audienceTags" placeholder="Ej: Black Friday, Curso Volumetría">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Paso 3: Mensaje -->
+                        <div class="wizard-panel" data-panel="3">
+                            <h3>Diseño del Mensaje</h3>
+                            <div class="message-design">
+                                <div class="form-group">
+                                    <label class="form-label">Plantilla WhatsApp</label>
+                                    <select class="form-control" id="messageTemplate">
+                                        <option value="curso_volumetria_sep_meison_v2">curso_volumetria_sep_meison_v2</option>
+                                        <option value="appointment_reminder_v1">appointment_reminder_v1</option>
+                                    </select>
+                                </div>
+                                <div class="template-preview">
+                                    <div class="preview-container">
+                                        <div class="phone-mockup">
+                                            <div class="message-bubble">
+                                                <div class="message-header">
+                                                    <img src="https://example.com/curso-header.jpg" alt="Header" class="message-image">
+                                                </div>
+                                                <div class="message-body">
+                                                    <p>¡Hola <strong>{{nombre}}</strong>! 🎓 Te invitamos a nuestro curso de Volumetría. Aprende técnicas avanzadas de diseño 3D. ¡Cupos limitados!</p>
+                                                </div>
+                                                <div class="message-buttons">
+                                                    <button class="template-button">Ver Detalles</button>
+                                                    <button class="template-button">Llamar Ahora</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Paso 4: Programación -->
+                        <div class="wizard-panel" data-panel="4">
+                            <h3>Programación y Configuración</h3>
+                            <div class="scheduling-options">
+                                <div class="form-group">
+                                    <label class="form-label">Tipo de Envío</label>
+                                    <div class="radio-group">
+                                        <label class="radio-label">
+                                            <input type="radio" name="sendType" value="immediate" checked>
+                                            <span>Envío Inmediato</span>
+                                        </label>
+                                        <label class="radio-label">
+                                            <input type="radio" name="sendType" value="scheduled">
+                                            <span>Programar Envío</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group" id="scheduledDateTime" style="display: none;">
+                                    <label class="form-label">Fecha y Hora</label>
+                                    <input type="datetime-local" class="form-control" id="sendDateTime">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Rate Limiting</label>
+                                    <select class="form-control" id="rateLimitMode">
+                                        <option value="normal">Normal (respeta límites API)</option>
+                                        <option value="conservative">Conservador (50% del límite)</option>
+                                        <option value="aggressive">Agresivo (95% del límite)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn--secondary" id="wizardPrevious" style="display: none;">Anterior</button>
+                <button class="btn btn--secondary" id="cancelCampaign">Cancelar</button>
+                <button class="btn btn--primary" id="wizardNext">Siguiente</button>
+                <button class="btn btn--primary" id="launchCampaign" style="display: none;">🚀 Lanzar Campaña</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Nuevo Contacto -->
+    <div id="contactModal" class="modal hidden">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h2>📱 Nuevo Contacto</h2>
+                <button class="modal__close" id="closeContactModal">✕</button>
+            </div>
+            <div class="modal__body">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label class="form-label">Nombre Completo *</label>
+                        <input type="text" class="form-control" id="contactName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Número de Teléfono *</label>
+                        <input type="tel" class="form-control" id="contactPhone" placeholder="+52 155 1234 5678" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="contactEmail">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Fuente</label>
+                        <select class="form-control" id="contactSource">
+                            <option value="website">Sitio Web</option>
+                            <option value="facebook">Facebook</option>
+                            <option value="google">Google Ads</option>
+                            <option value="referral">Referido</option>
+                            <option value="other">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Etiquetas</label>
+                        <input type="text" class="form-control" id="contactTags" placeholder="VIP, Lead Caliente">
+                    </div>
+                </form>
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn--secondary" id="cancelContact">Cancelar</button>
+                <button class="btn btn--primary" id="saveContact">Guardar Contacto</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
